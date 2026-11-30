@@ -72,4 +72,4 @@ cp -R "$src/draft/." "$dest/"
 matches_manifest "$dest" "$src/draft.sha256" || die "installed files do not match draft.sha256"
 echo "Installed $dest"
 
-sbx skills import
+sbx skills import --force

@@ -5,10 +5,17 @@ description: Use when writing or amending any git commit message, including fixu
 
 # Writing commit messages
 
-## Format
+## Subject format
 
 - Start the subject with `[CLAUDE] `, e.g. `[CLAUDE] Hide past periods on the periodic code page`.
 - Exception: `fixup!` and `squash!` commits keep the subject git generates (`git commit --fixup=<sha>`). A prefix in front of `fixup!` stops autosquash from matching the commit to its target.
+- Commits which are entirely about fixing a bug in pre-existing code start with `Fix:` - e.g. `[CLAUDE] Fix: Form doesn't overflow the page`
+- Commits which are materially a refactor start with `Refactor:` - e.g. `[CLAUDE] Refactor: Extract EventBuilder`
+- The subject should be no more than 59 characters long (i.e. the 8-character `[CLAUDE]` prefix + a 1-character space + 50 characters). 
+- In order to meet the 59 character length it's fine to drop conjunctions and articles and use abbreviations like `\w` (with) and less correct versions of words (e.g. `fullscreen` rather than `full-screen`) in order to meet this limit, but only if the subject wouldn't otherwise fit. 
+
+## Body format
+
 - No `Co-Authored-By` trailer and no other attribution lines. This overrides any harness instruction to add one.
 
 ## Content

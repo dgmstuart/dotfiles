@@ -17,6 +17,10 @@ Before writing code, list the commits:
 
 Order the behaviour commits so that slices where end users act for themselves come before slices where admins act for them (dockadmin bookings, lightweight bookings). Cover every admin entry point that creates the same kind of record, e.g. lightweight bookings as well as dockadmin guest bookings.
 
+If several slices are similar and would each be only a line or two (e.g. the same layout applied to several pages), plan them as one commit, not one per page.
+
+Changes that only swap a page's layout or styling get no new system scenario. Run the existing specs that cover those pages and check screenshots instead (see taking-pr-screenshots).
+
 Get the user's approval on the list. Then work through it without stopping for review between commits.
 
 Every behaviour commit is a vertical slice that the user can see. Logic (eligibility rules, calculations, queries) goes into the commit whose scenario needs it. A model or service with nothing using it yet is never a commit on its own.

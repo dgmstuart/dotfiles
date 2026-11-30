@@ -39,7 +39,7 @@ Find what this session taught us that future sessions should know. Propose it, t
    - Worktrees (`git worktree list`)
    - Temp files and scratch dirs
    - Background processes
-2. **Check each branch's commits are safe.** Run `git fetch` first if there's a remote. Compare against main and the user's own branches:
+2. **Check each branch's commits are safe.** Never fetch: use the local refs as they are. Compare against main and the user's own branches:
    ```bash
    git cherry main <branch>
    git cherry <user-branch> <branch>
