@@ -31,15 +31,16 @@ describe "PR screenshots", :js, type: :system, travel: "2024-01-24T09:00:01+0100
     shot("marina-desktop")
   end
 
-  it "mobile", screen_size: :mobile do
+  it "small mobile" do
+    page.current_window.resize_to(375, 667)
     visit dock_path(dock, locale: "en")
     shot("marina-mobile")
   end
 end
 ```
 
+- Shoot every page at desktop and small mobile. Small mobile is 375×667, Firefox's iPhone SE size. The default window is 1440×810.
 - Create only the records the pages need. For steps that need JavaScript (e.g. the drop-in berth picker), copy them from an existing `:js` system spec.
-- The default window is 1440×810. `screen_size: :mobile` is 390×844.
 
 ## 2. Take the "after" shots
 

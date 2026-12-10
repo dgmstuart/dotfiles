@@ -93,6 +93,8 @@ It handles `fixup!` and `amend!` only; fold a `squash!` by hand. It stops at the
 
 ## Applying to the user's branch
 
+If the branch is part of a stack, rebuild every branch above it too, and apply or give a command for each one.
+
 Apply it yourself only if all of these hold:
 - This is a foreground session (you have not been told you are running as a background job).
 - `git rev-parse $BRANCH` still equals `$ORIG`.
@@ -100,14 +102,19 @@ Apply it yourself only if all of these hold:
 
 Then:
 ```bash
-git -C "$USER_CHECKOUT" reset --keep claude/<topic>   # if $BRANCH is checked out
-git branch -f $BRANCH claude/<topic>                  # if it isn't checked out anywhere
+git branch -f $BRANCH claude/<topic>   # if it isn't checked out anywhere
+```
+If $BRANCH is checked out in `$USER_CHECKOUT`, step off it, move it and step back:
+```bash
+git -C "$USER_CHECKOUT" switch --detach
+git branch -f $BRANCH claude/<topic>
+git -C "$USER_CHECKOUT" switch -
 ```
 
 Otherwise, leave `claude/<topic>` and tell the user:
 - why you didn't apply it (backgrounded, branch moved, or checkout dirty or mid-rebase)
 - `git log --oneline $BASE..claude/<topic>`
-- the command to apply it, written so it works whichever folder and branch the user is in: `git branch -f $BRANCH claude/<topic>` if $BRANCH isn't checked out anywhere. If it is checked out, name the folder by its full path: `git -C /full/path reset --keep claude/<topic>`. Never refer to "your checkout".
+- the command to apply it, naming $BRANCH: `git branch -f $BRANCH claude/<topic>` if $BRANCH isn't checked out anywhere. If it is checked out (usually in the user's main folder), give the three commands above with that folder's full path. They put the user back on $BRANCH, moved, with uncommitted changes kept. Never use `reset --keep`, which moves whatever branch the folder has checked out by the time the user runs it.
 - if the branch moved: what changed since `$ORIG`, and an offer to redo the work on the new tip
 
 ## Checks

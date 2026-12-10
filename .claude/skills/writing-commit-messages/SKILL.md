@@ -20,6 +20,8 @@ description: Use when writing or amending any git commit message, including fixu
 
 ## Content
 
+- **Keep it short:** what the change achieves and why, not how the code does it.
+- **No long paragraphs:** a few short ones at most.
 - **A fix says plainly what was wrong.** Write "incorrectly gave X", not a neutral description of the change. Lead with the fix, not the refactor that enabled it.
 - **Check every claim against the code before writing it.** Is it true in every case? (Example of a false claim: "Aborted bookings come from abandoned payments". Admin and externally placed bookings also cancel to aborted.)
 - **Record known trade-offs** that the change accepts.
