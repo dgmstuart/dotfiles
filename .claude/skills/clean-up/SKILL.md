@@ -16,18 +16,31 @@ Find what this session taught us that future sessions should know. Propose it, t
    - Decisions we changed our minds about, and why
    - Approaches the user confirmed worked well
    - Friction that came up more than once (env setup, commands that failed, a workaround we found)
-2. **Filter.** Drop anything that:
+2. **Generalise.** For each candidate, strip out this session's details (feature, file, model, command, bug) and name the kind of situation underneath. Write the lesson as a rule about that kind of situation.
+   - Test it: name one other likely situation, on different work, where the rule would change what you do. If you can't, it's too specific: drop it.
+   - Keep a session detail only as a short example under the rule, never as the rule itself.
+   - Generalise the situation, not the strength.
+3. **Filter.** Drop anything that:
    - The repo, git history or CLAUDE.md already records
    - Only matters to this task or branch
+   - Came up once and is tied to this code, with no other likely situation where it applies
    - Is your own guess, not something the user said or the session showed
-3. **Check what exists.** Read `MEMORY.md` and any memory files and skills on the same topic. For each candidate, decide:
+4. **Check what exists.** Read `MEMORY.md` and any memory files and skills on the same topic. For each candidate, decide:
    - **Update** an existing memory (preferred over duplicating it)
    - **New memory**: a single fact or preference
    - **New skill, or edit an existing one**: a multi-step procedure that only applies in some situations
    - **Delete** a memory this session showed is wrong
-4. **Propose** a numbered list. For each item give the type, a one-line summary, and the user's words or the event that prompted it. If nothing is worth saving, say so.
-5. **Wait** for the user to pick, reword or reject items.
-6. **Apply only the approved items.**
+
+   An existing memory or skill that already covers the general rule wins over a new item: update it, or drop the candidate.
+5. **Propose** a numbered list. For each item give:
+   - The type
+   - The general rule, in one line
+   - "Also applies when:" one situation from different work
+   - The user's words or the event that prompted it
+
+   Fewer, broader items beat many narrow ones. If nothing is worth saving, say so.
+6. **Wait** for the user to pick, reword or reject items.
+7. **Apply only the approved items.**
    - Memories: write the file and update its pointer line in `MEMORY.md`.
    - Skills: if `~/.claude/skills` is read-only (sandbox), use `writing-skills-in-sandbox`.
    - Then list exactly what changed.
@@ -57,6 +70,7 @@ Find what this session taught us that future sessions should know. Propose it, t
 
 - Save, edit or delete a memory or skill before the user approves it
 - Pad the list with generic advice, or record a lesson in a stronger form than the user put it
+- Propose a lesson worded around this session's feature, files or one-off events
 - Delete a branch, worktree or file the session didn't create
 - Delete a branch with commits that aren't verified on main or a user branch
 - Use `ExitWorktree remove` (it deletes the checked-out branch)

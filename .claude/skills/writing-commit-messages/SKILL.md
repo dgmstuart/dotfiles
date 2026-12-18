@@ -26,6 +26,7 @@ description: Use when writing or amending any git commit message, including fixu
 - **Check every claim against the code before writing it.** Is it true in every case? (Example of a false claim: "Aborted bookings come from abandoned payments". Admin and externally placed bookings also cancel to aborted.)
 - **Record known trade-offs** that the change accepts.
 - Why the change was made, what it replaced and the alternatives considered go here, not in code comments.
+- **Give parallel parts the same shape.** When the message describes the same kind of change for several cases (different actions, roles or pages, or before and after), write each case's part in the same format (all bullet lists or all prose), in the same order and at the same level of detail. E.g. "`#create` no longer accepts:" and "`#update` no longer accepts:" are both followed by a bullet list.
 - **Put code identifiers that are also ordinary words in backticks**, e.g. "has no `new` route", not "has no new route" (which reads as "a route that is new").
 
 ## Before committing
@@ -34,6 +35,8 @@ Reread the message:
 1. Does it say what was broken?
 2. Is each claim true in every case?
 3. Could any pronoun ("one", "it", "this", "that") refer to more than one noun? If so, repeat the noun. (Example: "marks whichever end of a period runs into one" doesn't make clear what "one" refers to.)
+4. Do the parts describing different cases of the same change share one format?
+5. Does the diff mix restructuring with a behaviour change, so the change is hard to see? If so, consider splitting it (see refactoring).
 
 ## Never
 

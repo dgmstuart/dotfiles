@@ -10,12 +10,10 @@ A metrics offence usually means the code has taken on another responsibility. Mo
 ## Steps
 
 1. Name the responsibility that made the code grow, e.g. "works out which guests are eligible" or "builds the account from the form". If you can't name one, extracting a private method is fine. Skip to step 5.
-2. Stash the change: `git stash push --include-untracked`
+2. Set the change aside, as in refactoring's "Refactoring in the middle of a change".
 3. Extract that responsibility into its own object: a service object in `app/services`, or a form, query or model method if that fits better. Design its interface for this job; don't copy a neighbouring service's shape.
-4. Move or add unit specs for the new object, run the existing specs, and make sure they're green. Commit it as a refactor commit with no behaviour change.
-5. `git stash pop` and make the change, now in the new object where it belongs.
-
-If you're in the middle of building-features-outside-in, this is its "refactoring mid-cycle" step.
+4. Move or add unit specs for the new object, run the existing specs, and make sure they're green. Commit it as a refactor commit with no behaviour change (refactoring covers how to shape it).
+5. Bring the change back, as in refactoring, and make it, now in the new object where it belongs.
 
 ## Stop and ask when
 
